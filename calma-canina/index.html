@@ -119,6 +119,14 @@ footer a{color:var(--green)}
   @keyframes shake{from{transform:translateX(-1.2px)}to{transform:translateX(1.2px)}}
 }
 </style>
+<!-- Meta Pixel (ConectandoEmociones 1512286639592000) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1512286639592000');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Calma Canina',content_ids:['P106978928K'],content_type:'product',value:27,currency:'EUR'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1512286639592000&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 
@@ -324,6 +332,16 @@ footer a{color:var(--green)}
   document.getElementById('pxJuegos').textContent = PRECIO_EXTRA_JUEGOS;
   document.getElementById('pxToca').textContent = PRECIO_EXTRA_TOCA;
   document.getElementById('extrasBtn').href = ENLACE_COMPRA;
+  // Meta: InitiateCheckout al ir a Hotmart (una vez por visita)
+  (function(){
+    let sent=false;
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a');
+      if (!a || sent || !a.href || a.href.indexOf('pay.hotmart.com') === -1) return;
+      sent = true;
+      try { fbq('track','InitiateCheckout',{content_ids:['P106978928K'],value:27,currency:'EUR'}); } catch(err) {}
+    });
+  })();
 
   // cuenta atrás hasta Nochevieja
   (function(){
